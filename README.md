@@ -50,16 +50,16 @@ Last design change: 2026-11-29.
 | Front battery + and − plates touched each other (the user used tape) | 1.2 mm plastic divider in the front plate slot (`PlateDivider`) |
 | M3 pilot holes too tight; had to be opened up with the screwdriver | Pilot holes 2.5 → 2.8 mm (`pilot_d`) |
 
-**Second print.** This version had all four fixes, and the chassis still had a flat 10.3 mm bridge over the motor pocket. Results of the fixes have not been recorded here yet.
+**Fixed version.** Next came a print with all four fixes. The chassis's flat 10.3 mm bridge over the motor pocket needed supports, which forced a prime tower for the user's support interface material, so the pocket roof was changed to a shallow arch (see [Printing](#printing)). The fixed version with the arch-roof chassis was then printed and assembled. Results:
 
-That chassis needed supports under the flat bridge, which forced a prime tower for the user's support interface material. So the motor-pocket roof was then changed to a shallow arch (see [Printing](#printing)).
-
-**Not printed yet:** the arch-roof chassis, which is the current `stl/n20_train_chassis.stl`. The other STLs in `stl/` are unchanged since the second print.
-
-**Not yet recorded from the physical prints:**
-- Whether it runs well on curves.
-- How the O-rings hold.
-- How the train climbs ramps.
+| Item | Result |
+|---|---|
+| Bottom plate | Holds the motor; bosses and counterbores fit. **The plate broke at the screws: the plastic there was too thin.** |
+| Switch | Drops in perfectly |
+| Battery plate divider | Keeps the + and − plates apart. Tight fit, but works |
+| 2.8 mm pilot holes | Not remembered; check on the next print |
+| Arch-roof chassis | Works well |
+| On track | Runs really well on curves, ramps, etc. |
 
 ## Folder layout
 
@@ -363,7 +363,7 @@ The user prints the chassis with a support interface material. That forces a pri
 - **Bottom-plate recess ceilings:** 45° cones.
 - **Under the switch rib:** a 0.2 mm ledge remains.
 
-None of this has been sliced and checked yet. **Check the support preview in Bambu Studio.** If it still adds supports in the pocket, use "Don't support bridges" or paint a support blocker.
+The arch-roof chassis has been printed and works.
 
 ## Assembly
 
@@ -407,11 +407,12 @@ This section explains why the current design looks the way it does, so changes d
     - The wheel bore is 3.4 mm.
 13. **First print** and the four fixes: bottom plate, open button slot, plate divider, 2.8 pilots.
     - The bottom plate was first designed for countersunk screws. It was changed to counterbores because only socket cap screws are available.
-14. **Second print** with the four fixes.
-15. **Support-free chassis.** In the second print, the flat 10.3 mm pocket roof needed supports.
+14. **Print with the four fixes.**
+15. **Support-free chassis.** The flat 10.3 mm pocket roof needed supports.
     - Tried a 45° peaked roof. It had to be two heights because the switch board sits low over the can. With a ramp and fillets added, the user called it "horrible", and it was removed.
     - Tried chamfered corners, then chamfers plus fillets.
     - Final: one shallow arch with the same cross-section along the whole pocket. The user liked this.
+16. **Print of the fixed version with the arch roof.** Everything worked and the train runs well on curves and ramps, except the bottom plate broke at the screws.
 
 **Rejected or not pursued:**
 - **A full half-circle arch over the motor.** Its top would be about 2 mm higher and hit the switch board by about 1.2 mm.
@@ -420,20 +421,14 @@ This section explains why the current design looks the way it does, so changes d
 
 ## Open issues and untested items
 
-**Printed in the second print, results not recorded:**
-- The bottom plate.
-- The 2.8 mm pilots.
-- The plate divider fit, 0.25 mm per side.
-- The open button slot.
+**Known problems:**
+- **Bottom plate breaks at the screws.** The plastic around the screw heads is too thin.
 
-**Not yet printed:**
-- The arch roof. Check the slicer support preview.
+**Unknown:**
+- **2.8 mm pilot holes:** how hard the screws were to drive. Check on the next print.
+- **O-ring retention over time:** the lower rims cover about 1.5 mm of the 2.5 mm O-ring section. The O-ring stays on mainly by its 3% stretch.
 
-**Running behaviour:**
-- **Curves:** predicted to be fine on BRIO short curves, but not tested.
-- **Ramps:** wheelbase and ground clearance on ramp crests are not checked. Ground clearance is about 2.06 mm under the bottom plate.
-- **Traction on ramps:** about half the weight is on the drive axle. If the drive wheels slip, add weight low at the front.
-- **O-ring retention:** the lower rims cover about 1.5 mm of the 2.5 mm O-ring section. The O-ring stays on mainly by its 3% stretch.
+**Confirmed on track:** the train runs well on curves and ramps.
 
 **Fit:**
 - **Switch height:** depends on how the board's outline matches the STEP. If the button sits too high or too low in its hole, change `sw_z`.
